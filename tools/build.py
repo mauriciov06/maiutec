@@ -21,7 +21,7 @@ WA = "https://wa.me/573234893758"
 WA_MSG = WA + "?text=" + "Hola%20MAIUTEC%2C%20quiero%20hablar%20de%20un%20proyecto."
 # ⚠️ CAMBIAR antes de publicar: dominio definitivo, sin "/" al final. Se usa en canonical, Open Graph,
 # datos estructurados, sitemap.xml y robots.txt. Después ejecute: python3 tools/build.py
-SITE_URL = "https://www.tudominio.com"
+SITE_URL = "https://maiutec.vercel.app"
 
 # ------------------------------------------------------------------ iconos
 I = {
