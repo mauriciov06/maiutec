@@ -1,0 +1,15 @@
+{
+  "name": "maiutec",
+  "version": "1.0.0",
+  "description": "MAIUTEC - Desarrollo de software a la medida en Colombia",
+  "private": true,
+  "scripts": {
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
