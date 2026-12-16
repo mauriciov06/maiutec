@@ -23,6 +23,14 @@ WA_MSG = WA + "?text=" + "Hola%20MAIUTEC%2C%20quiero%20hablar%20de%20un%20proyec
 # datos estructurados, sitemap.xml y robots.txt. Después ejecute: python3 tools/build.py
 SITE_URL = "https://maiutec.vercel.app"
 
+# Vercel Web Analytics (sin cookies). Ruta del script que muestra Vercel en Analytics > Get Started > «HTML».
+# Déjelo vacío ("") para desactivar la analítica.
+ANALYTICS_SRC = "/_vercel/insights/script.js"
+
+# Google Search Console: valor "content" de la etiqueta <meta name="google-site-verification" ...>.
+# Déjelo vacío hasta tenerlo.
+GOOGLE_VERIFY = "0xC0QBSswMQNDGUVEc7BMUh75LK4ZPbI90MkRXAqmug"
+
 # ------------------------------------------------------------------ iconos
 I = {
  "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -248,7 +256,8 @@ def head(title, desc, p="", path="index.html", extra="", search="", noindex=Fals
 <link rel="apple-touch-icon" href="{p}assets/icons/apple-touch-icon.png">
 {FONTS.format(p=p)}
 <link rel="stylesheet" href="{p}css/styles.css">
-{lds}{extra}
+{lds}{extra}{f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else ""}
+{f'<script defer src="{ANALYTICS_SRC}"></script>' if ANALYTICS_SRC else ""}
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -856,7 +865,10 @@ def page_politica():
   </ul>
   <p>No vendemos ni cedemos tus datos a terceros. Solo podrán ser tratados por proveedores tecnológicos necesarios para operar el sitio y recibir los mensajes, con las debidas garantías.</p>
 
-  <h2>4. Tus derechos</h2>
+  <h2>4. Medición de visitas</h2>
+  <p>Usamos Vercel Web Analytics para conocer de forma agregada cuántas personas visitan el sitio y qué páginas consultan. Esta herramienta no usa cookies ni nos permite identificar a ningún visitante.</p>
+
+  <h2>5. Tus derechos</h2>
   <p>Como titular de los datos puedes:</p>
   <ul class="checks">
    <li>Conocer, actualizar y rectificar tus datos personales.</li>
@@ -867,13 +879,13 @@ def page_politica():
    <li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
   </ul>
 
-  <h2>5. Consultas y reclamos</h2>
+  <h2>6. Consultas y reclamos</h2>
   <p>Puedes escribirnos por los canales indicados en el punto 1. Las consultas se atienden en un plazo máximo de diez (10) días hábiles y los reclamos en un máximo de quince (15) días hábiles, en los términos de la Ley 1581 de 2012.</p>
 
-  <h2>6. Seguridad y conservación</h2>
+  <h2>7. Seguridad y conservación</h2>
   <p>Aplicamos medidas técnicas y administrativas razonables para proteger tu información, y la conservamos solo durante el tiempo necesario para cumplir las finalidades descritas.</p>
 
-  <h2>7. Cambios a esta política</h2>
+  <h2>8. Cambios a esta política</h2>
   <p>Cualquier cambio importante se publicará en esta página con su fecha de actualización.</p>
  </div>
 </section>

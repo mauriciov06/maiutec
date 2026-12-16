@@ -78,6 +78,14 @@ la página muestra un botón para enviarlo.
 - `sitemap.xml` con las 16 páginas indexables y su fecha; `robots.txt` apunta al sitemap.
 - `404.html` lleva `noindex` y no está en el sitemap.
 
+## Analítica y Search Console
+
+- **Vercel Web Analytics:** ya está incluida en todas las páginas (`ANALYTICS_SRC` en `tools/build.py`).
+  Solo debe estar activada en Vercel (proyecto > Analytics > Enable). Para quitarla, deje `ANALYTICS_SRC = ""`.
+- **Google Search Console:** cree una propiedad de tipo «Prefijo de la URL» con `https://maiutec.vercel.app/`,
+  elija el método «Etiqueta HTML», copie el valor `content` en `GOOGLE_VERIFY`, regenere, suba los cambios y pulse Verificar.
+  Después envíe `sitemap.xml` en la sección Sitemaps.
+
 ## Antes de publicar (obligatorio)
 
 1. **Dominio:** en `tools/build.py`, cambie `SITE_URL = "https://www.tudominio.com"` por su dominio real y ejecute
